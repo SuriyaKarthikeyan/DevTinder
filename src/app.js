@@ -4,17 +4,29 @@ const express = require('express');
 
 const app = express();
 
-app.use("/test", (req, res) => {
+app.use("/user", (req, res) => {
     res.send("Hello from test server");
 });
 
-app.use("/hello", (req, res) => {
-    res.send("hello hello hello");
+app.get("/user", (req,res)=> {
+    res.send("get data");
 });
 
-app.use("/", (req, res) => {
-    res.send("Hello from the server");
+app.post("/user", (req,res) => {
+    res.send({firstName: "Akshay", lastName: "Saini"});
 });
+
+app.delete("/user", (req,res) => {
+    res.send("data deleted successfully");
+});
+
+app.patch("/user", (req,res) => {
+    res.send("data updated successfully");
+});
+
+
+
+
 
 app.listen(3000, ()=> {
     console.log("Server is successfully running on the PORT 3000");
